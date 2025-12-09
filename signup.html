@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>さがみビジネスラボ | 会員登録</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="signup-body">
+  <header class="signup-header">
+    <div class="signup-brand">
+      <img src="ogp.png" alt="さがみビジネスラボ ロゴ" loading="lazy" />
+      <div class="signup-brand__text">
+        <span class="signup-brand__name">さがみビジネスラボ</span>
+        <span class="signup-brand__tagline">ビジネスマッチング プラットフォーム</span>
+      </div>
+    </div>
+    <a href="index.html" class="signup-link">ダッシュボードに戻る</a>
+  </header>
+
+  <main class="signup-main" role="main">
+    <section class="signup-intro-card">
+      <div class="signup-intro-card__head">
+        <span class="signup-intro-card__eyebrow">ライト版モック</span>
+        <h1 class="signup-title">地域企業との出会いを<br />スマートに加速</h1>
+      </div>
+      <p class="signup-lede">
+        さがみ信用金庫のネットワークと連携し、
+        パートナー探しから面談までをワンストップでサポート。
+        まずは3分で基本情報を登録しましょう。
+      </p>
+      <ul class="signup-point-list">
+        <li>信用金庫ネットワーク連携</li>
+        <li>マッチングまでオンライン完結</li>
+        <li>導入前の伴走サポート</li>
+      </ul>
+      <div class="signup-intro-card__note">
+        <p>登録情報をもとに、担当コーディネーターが初回ヒアリングとマッチング候補をご提案します。</p>
+      </div>
+    </section>
+    <form class="signup-form" aria-labelledby="signupFormTitle">
+      <div class="signup-form__section">
+        <div class="signup-form__section-header">
+          <span class="signup-form__badge">STEP 1</span>
+          <h2 id="signupFormTitle" class="signup-form__section-title">基本情報</h2>
+          <p class="signup-form__section-subtitle">マッチングに必要な基礎情報を入力してください。</p>
+        </div>
+        <div class="signup-form__grid">
+          <div class="signup-form__group signup-form__group--full">
+            <label for="companyName">事業者名</label>
+            <input type="text" id="companyName" name="companyName" placeholder="例：相模金属工業株式会社" autocomplete="organization" required />
+          </div>
+          <div class="signup-form__group">
+            <label for="industry">主な業種</label>
+            <div class="signup-select">
+              <select id="industry" name="industry" required>
+                <option value="" hidden>選択してください</option>
+                <option value="製造業">製造業</option>
+                <option value="IT・システム">IT・システム</option>
+                <option value="DX支援">DX支援</option>
+                <option value="物流">物流</option>
+                <option value="建設">建設</option>
+                <option value="食品">食品</option>
+                <option value="観光">観光</option>
+                <option value="医療">医療</option>
+                <option value="サービス">サービス</option>
+                <option value="その他">その他</option>
+              </select>
+              <span class="signup-select__icon" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="signup-form__group">
+            <label for="location">本社所在地</label>
+            <input type="text" id="location" name="location" placeholder="例：神奈川県 相模原市" autocomplete="address-level2" />
+          </div>
+          <div class="signup-form__group">
+            <label for="contactPerson">担当者氏名</label>
+            <input type="text" id="contactPerson" name="contactPerson" placeholder="例：山田 太郎" autocomplete="name" required />
+          </div>
+          <div class="signup-form__group">
+            <label for="role">役職</label>
+            <input type="text" id="role" name="role" placeholder="例：事業推進部 部長" autocomplete="organization-title" />
+          </div>
+        </div>
+      </div>
+      <div class="signup-form__section">
+        <div class="signup-form__section-header">
+          <span class="signup-form__badge">STEP 2</span>
+          <h2 id="signupContactTitle" class="signup-form__section-title">連絡先</h2>
+          <p class="signup-form__section-subtitle">連絡先はマッチ成立まで相手に公開されません。</p>
+        </div>
+        <div class="signup-form__grid">
+          <div class="signup-form__group signup-form__group--full">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" placeholder="例：contact@example.jp" autocomplete="email" required />
+          </div>
+          <div class="signup-form__group">
+            <label for="phone">電話番号</label>
+            <input type="tel" id="phone" name="phone" placeholder="例：08012345678" autocomplete="tel" />
+          </div>
+          <div class="signup-form__group">
+            <label for="website">サイト</label>
+            <input type="url" id="website" name="website" placeholder="例：https://example.jp" autocomplete="url" />
+          </div>
+        </div>
+        <p class="signup-form__note">入力いただいた連絡先は、担当コーディネーターのみが確認し、マッチ成立まで相手方に開示されません。</p>
+      </div>
+      <div class="signup-form__section">
+        <div class="signup-form__section-header">
+          <span class="signup-form__badge">STEP 3</span>
+          <h2 id="signupAccountTitle" class="signup-form__section-title">ログイン情報</h2>
+          <p class="signup-form__section-subtitle">セキュアなパスワードを設定してください。</p>
+        </div>
+        <div class="signup-form__grid">
+          <div class="signup-form__group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" name="password" placeholder="8文字以上で入力" autocomplete="new-password" required />
+          </div>
+          <div class="signup-form__group">
+            <label for="passwordConfirm">パスワード（確認）</label>
+            <input type="password" id="passwordConfirm" name="passwordConfirm" placeholder="もう一度入力" autocomplete="new-password" required />
+          </div>
+        </div>
+      </div>
+      <div class="signup-form__legal">
+        <label class="signup-checkbox">
+          <input type="checkbox" id="agreement" name="agreement" required />
+          <span>利用規約と個人情報の取り扱いに同意する</span>
+        </label>
+      </div>
+      <div class="signup-form__actions">
+        <button type="submit" class="btn signup-submit">登録を完了する</button>
+        <span class="signup-form__caption">送信後、1営業日以内に担当者よりご連絡します。</span>
+      </div>
+      <p class="signup-footnote">
+        すでにアカウントをお持ちの方は
+        <a href="index.html">ログイン画面</a>からアクセスしてください。
+      </p>
+    </form>
+    <section class="signup-trust">
+      <h2>信用金庫ネットワークとの連携で、<br />地域ビジネスを次のステージへ</h2>
+      <div class="signup-trust__logos" aria-label="連携パートナー例">
+        <span>地元自治体</span>
+        <span>商工会議所</span>
+        <span>金融パートナー</span>
+        <span>専門家ネットワーク</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="signup-footer">
+    <small>© さがみ信用金庫 ビジネスサポート部</small>
+  </footer>
+</body>
+</html>

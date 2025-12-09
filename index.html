@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>さがみビジネスラボ ビジネスマッチング モック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" data-modal-backdrop hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">確認</h2>
+        <button type="button" class="icon-button" data-modal-close aria-label="閉じる">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" data-modal-cancel>キャンセル</button>
+        <button type="button" class="btn" data-modal-confirm>OK</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">
+      <img src="ogp.png" alt="さがみビジネスラボ ロゴ" class="brand-logo" loading="lazy" />
+      <div>
+        <span class="brand-name">さがみビジネスラボ</span>
+        <span class="brand-tagline">ビジネスマッチング</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="chip" data-open-flow="staff">職員ビュー</button>
+    </div>
+  </header>
+
+  <nav class="primary-nav" role="tablist" aria-label="主要ナビゲーション">
+    <button class="nav-item active" role="tab" aria-selected="true" aria-controls="tab-search" data-tab="search">案件一覧</button>
+    <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-post" data-tab="post">投稿</button>
+    <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-apply" data-tab="apply">申請</button>
+    <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-match" data-tab="match">マッチ</button>
+    <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-directory" data-tab="directory">登録事業者</button>
+    <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-profile" data-tab="profile">プロフィール</button>
+  </nav>
+
+  <main>
+    <section id="tab-search" class="tab-panel active" role="tabpanel" aria-labelledby="tab-search">
+      <header class="panel-head">
+        <h1>案件一覧</h1>
+      </header>
+      <div class="search-area">
+        <div class="search-mode-switch">
+          <div class="segmented-control" role="radiogroup" aria-label="利用目的を選択">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-search-mode="order">仕事を頼みたい（発注）</button>
+            <button type="button" class="segment active" role="radio" aria-checked="true" data-search-mode="receive">仕事を受けたい（受注）</button>
+          </div>
+        </div>
+        <p class="search-mode-hint" data-search-hint>公開中の発注案件から気になる仕事を探せます。</p>
+        <div class="search-controls" role="search">
+          <label class="field" aria-label="キーワードで検索">
+            <span class="field-label">キーワード</span>
+            <input type="search" id="searchKeywords" placeholder="例：ECサイト制作、物流など" autocomplete="off" />
+          </label>
+          <button class="btn" data-trigger-search>検索</button>
+        </div>
+        <div class="filter-bar" aria-live="polite">
+          <div class="filter-group">
+            <button class="chip" data-filter="industry">業種</button>
+          </div>
+          <div class="selected-filters" aria-label="選択中のフィルター"></div>
+          <div class="result-count" aria-live="polite">発注案件 0 件</div>
+        </div>
+        <div class="results" data-results>
+          <div class="skeleton-list" data-skeleton hidden>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div class="empty-state" data-empty hidden>
+            <h2>条件に合う発注案件は見つかりませんでした</h2>
+            <p>フィルターを緩める、キーワードを減らす、または新規カードを投稿して募集しましょう。</p>
+            <div class="empty-actions">
+              <button class="btn ghost" data-suggest="filters">人気の条件を見る</button>
+              <button class="btn" data-open-tab="post">カードを投稿する</button>
+            </div>
+          </div>
+          <div class="card-grid" data-card-grid role="list"></div>
+        </div>
+        <section class="business-directory search-directory" data-business-directory data-search-directory hidden>
+          <header class="business-directory__header">
+            <div>
+              <h2>登録事業者一覧</h2>
+              <p>登録済みの事業者からパートナー候補を探せます。</p>
+            </div>
+            <div class="business-directory__controls">
+              <input type="search" placeholder="事業者名・業種・所在地で絞り込む" data-business-search aria-label="登録事業者を検索" />
+              <span class="business-directory__count" data-business-count>0 社</span>
+            </div>
+          </header>
+          <div class="business-directory__viewport">
+            <ul class="business-directory__list" data-business-list>
+              <li class="business-directory__empty">登録済みの事業者がここに表示されます。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="tab-post" class="tab-panel" role="tabpanel" aria-labelledby="tab-post">
+      <header class="panel-head">
+        <h1>カードを投稿</h1>
+      </header>
+      <form class="card-form" data-card-form novalidate>
+        <fieldset>
+          <legend>案件サマリー</legend>
+          <label class="field required">
+            <span class="field-label">タイトル</span>
+            <input type="text" name="title" maxlength="60" placeholder="例：食品ECサイトの運用パートナー募集" required />
+            <span class="field-hint">60文字以内で要点を伝えてください。</span>
+          </label>
+          <label class="field required">
+            <span class="field-label">概要</span>
+            <textarea name="summary" maxlength="1000" rows="5" placeholder="背景、求めるスキル、期待する成果を簡潔に記載" required></textarea>
+            <span class="field-hint">申請まで2クリックで確認できるよう、冒頭で結論を伝えましょう。</span>
+          </label>
+          <label class="field">
+            <span class="field-label">案件タイプ</span>
+            <div class="segmented-control" role="radiogroup" aria-label="案件タイプ" data-card-intent>
+              <button type="button" class="segment active" role="radio" aria-checked="true" data-intent="order">仕事を頼みたい（発注）</button>
+              <button type="button" class="segment" role="radio" aria-checked="false" data-intent="receive">仕事を受けたい（受注）</button>
+            </div>
+            <input type="hidden" name="intent" value="order" />
+            <span class="field-hint">発注側の募集か、受注側のサービス紹介かを選んでください。</span>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>条件</legend>
+          <label class="field">
+            <span class="field-label">予算帯</span>
+            <select name="budget">
+              <option value="">選択してください</option>
+              <option value="~10">〜10万円</option>
+              <option value="10-30">10〜30万円</option>
+              <option value="30-100">30〜100万円</option>
+              <option value="100+">100万円〜</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">所在地</span>
+            <input type="text" name="location" placeholder="例：神奈川県相模原市" />
+          </label>
+          <label class="field">
+            <span class="field-label">業種（最大3件）</span>
+            <input type="text" name="industries" placeholder="例：製造業,DX支援" />
+            <span class="field-hint">カンマ区切りで入力すると複数の業種を登録できます。</span>
+          </label>
+          <label class="field">
+            <span class="field-label">ステータス</span>
+            <div class="segmented-control" role="radiogroup" aria-label="ステータス">
+              <button type="button" class="segment active" role="radio" aria-checked="true" data-status="draft">下書き</button>
+              <button type="button" class="segment" role="radio" aria-checked="false" data-status="archived">アーカイブ</button>
+            </div>
+            <input type="hidden" name="status" value="draft" />
+          </label>
+        </fieldset>
+        <div class="form-actions">
+          <button type="reset" class="btn ghost">リセット</button>
+          <button type="submit" class="btn">保存して公開プレビュー</button>
+        </div>
+      </form>
+      <aside class="form-sidebar" aria-label="入力ガイド">
+        <h2>入力ガイド</h2>
+        <ul>
+          <li>テンプレート例文を参考に、背景→求める協業内容→期待する成果の順で記載。</li>
+          <li>機密情報は含めず、詳細はマッチ成立後のやり取りで補足。</li>
+          <li>公開設定でも連絡先は相互承認まで表示されません。</li>
+        </ul>
+        <button class="btn ghost" data-open-sample>テンプレートを見る</button>
+      </aside>
+    </section>
+
+    <section id="tab-apply" class="tab-panel" role="tabpanel" aria-labelledby="tab-apply">
+      <header class="panel-head">
+        <h1>申請管理</h1>
+      </header>
+      <div class="tabs-inline" role="tablist" aria-label="申請タブ">
+        <button class="chip active" role="tab" aria-selected="true" data-apply-tab="inbox">受信</button>
+        <button class="chip" role="tab" aria-selected="false" data-apply-tab="sent">送信</button>
+      </div>
+      <div class="apply-lists">
+        <div class="apply-list active" data-apply-panel="inbox" role="tabpanel">
+          <ul class="timeline" data-inbox-list>
+            <li class="timeline-placeholder">受信中の申請はありません。条件を変えて案件を探しましょう。</li>
+          </ul>
+        </div>
+        <div class="apply-list" data-apply-panel="sent" role="tabpanel" hidden>
+          <ul class="timeline" data-sent-list>
+            <li class="timeline-placeholder">送信済みの申請が表示されます。承認待ちの案件を確認しましょう。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-match" class="tab-panel" role="tabpanel" aria-labelledby="tab-match">
+      <header class="panel-head">
+        <h1>マッチ一覧</h1>
+      </header>
+      <div class="match-list" data-match-list>
+        <article class="match-card match-card--empty">
+          <h2>まだマッチはありません</h2>
+          <p data-variant-copy="match-empty" data-variant-lite="検索結果から気になるパートナーに申請することで、連絡先が自動で開示されます。電話やメールで初回調整を進めましょう。">検索結果から気になるパートナーに申請することで、連絡先が自動で開示されます。チャットでの初回打合せにも対応できます。</p>
+          <button class="btn" data-open-tab="search">案件一覧を開く</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-directory" class="tab-panel" role="tabpanel" aria-labelledby="tab-directory">
+      <header class="panel-head">
+        <h1>登録事業者一覧</h1>
+      </header>
+      <section class="business-directory" data-business-directory>
+        <header class="business-directory__header">
+          <div>
+            <h2>現在登録されている事業者</h2>
+            <p>フィルターを使って発注候補を素早く見つけましょう。</p>
+          </div>
+          <div class="business-directory__controls">
+            <input type="search" placeholder="事業者名・業種・所在地で絞り込む" data-business-search aria-label="登録事業者を検索" />
+            <span class="business-directory__count" data-business-count>0 社</span>
+          </div>
+        </header>
+        <div class="business-directory__viewport">
+          <ul class="business-directory__list" data-business-list>
+            <li class="business-directory__empty">登録済みの事業者がここに表示されます。</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-chat" class="tab-panel" role="tabpanel" aria-labelledby="tab-chat" data-feature="chat">
+      <header class="panel-head">
+        <h1>チャット一覧</h1>
+      </header>
+      <div class="chat-dashboard">
+        <aside class="chat-list" aria-label="チャットスレッド一覧" data-chat-list></aside>
+        <div class="chat-pane" data-chat-pane>
+          <div class="chat-pane__placeholder">
+            <h2>スレッドを選択してください</h2>
+            <p>マッチ一覧からチャットを開始した相手がここに表示されます。メール・電話と併用して初回調整を進めましょう。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-profile" class="tab-panel" role="tabpanel" aria-labelledby="tab-profile">
+      <header class="panel-head">
+        <h1>プロフィール</h1>
+      </header>
+      <div class="profile-layout">
+        <form class="profile-form" data-profile-form novalidate>
+          <fieldset>
+            <legend>基本情報</legend>
+            <label class="field required">
+              <span class="field-label">会社名</span>
+              <input type="text" name="company" required placeholder="例：株式会社さがみテック" />
+            </label>
+            <label class="field">
+              <span class="field-label">業種</span>
+              <input type="text" name="industry" placeholder="例：製造業/システム開発" />
+            </label>
+            <label class="field">
+              <span class="field-label">エリア</span>
+              <select name="area">
+                <option value="">選択</option>
+                <option value="湯河原町">湯河原町</option>
+                <option value="真鶴町">真鶴町</option>
+                <option value="箱根町">箱根町</option>
+                <option value="開成町">開成町</option>
+                <option value="山北町">山北町</option>
+                <option value="松田町">松田町</option>
+                <option value="大井町">大井町</option>
+                <option value="中井町">中井町</option>
+                <option value="二宮町">二宮町</option>
+                <option value="南足柄市">南足柄市</option>
+                <option value="秦野市">秦野市</option>
+                <option value="小田原市">小田原市</option>
+                <option value="静岡方面">静岡方面</option>
+                <option value="神奈川県東部・東京">神奈川県東部・東京</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">写真</span>
+              <input type="file" name="photo" accept="image/*" data-profile-photo />
+              <span class="field-hint">自社や製品の写真を1枚までアップロードできます。</span>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>連絡先</legend>
+            <label class="field required">
+              <span class="field-label">メールアドレス</span>
+              <input type="email" name="email" required placeholder="contact@sagamitech.jp" />
+            </label>
+            <label class="field">
+              <span class="field-label">電話番号</span>
+              <input type="tel" name="phone" placeholder="042-000-0000" />
+            </label>
+            <label class="field">
+              <span class="field-label">Webサイト</span>
+              <input type="url" name="url" placeholder="https://" />
+            </label>
+            <p class="privacy-note">連絡先はマッチ成立まで相手に開示されません。カード詳細にも明示されます。</p>
+          </fieldset>
+          <fieldset>
+            <legend>自己紹介</legend>
+            <label class="field">
+              <span class="field-label">紹介文</span>
+              <textarea name="bio" maxlength="1000" rows="5" placeholder="会社の強み・価値提供・対応可能な業務などを記載"></textarea>
+              <span class="field-hint">1000字以内。キーボード操作のみでも入力可能です。</span>
+            </label>
+          </fieldset>
+          <div class="form-actions">
+            <button type="button" class="btn ghost" data-preview-profile>プレビュー</button>
+            <button type="submit" class="btn">保存する</button>
+          </div>
+        </form>
+        <aside class="profile-preview" aria-live="polite" aria-label="プレビュー">
+          <h2>プレビュー</h2>
+          <div class="profile-card" data-profile-preview>
+            <div class="profile-photo placeholder" aria-hidden="true">写真を追加</div>
+            <h3>株式会社さがみテック</h3>
+            <p class="profile-tag">製造業 / エリア未設定</p>
+            <p class="profile-contact">メール：contact@sagamitech.jp（マッチ成立で表示）</p>
+            <p class="profile-bio">自己紹介がここに表示されます。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <section class="overlay-flow" data-flow="staff" hidden>
+    <div class="flow-content">
+      <header>
+        <h1>職員向けダッシュボード（日次スナップショット）</h1>
+        <p data-variant-copy="staff-dashboard" data-variant-lite="利用状況を可視化し、マッチ推移のモニタリングやエクスポートで職員同士の共有を行えます。">利用状況を可視化し、通報への即応やマッチ推移のモニタリングが可能です。チャット連携も含めたマッチ実績をCSVで出力できます。</p>
+      </header>
+      <div class="dashboard" role="region" aria-label="日次スナップショット">
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <p class="kpi-label">総ユーザー</p>
+            <p class="kpi-value" data-kpi="users">412</p>
+            <p class="kpi-delta positive">+12 本日</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="kpi-label">総カード</p>
+            <p class="kpi-value" data-kpi="cards">126</p>
+            <p class="kpi-delta">±0</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="kpi-label">累計マッチ</p>
+            <p class="kpi-value" data-kpi="matchTotal">0</p>
+            <p class="kpi-delta muted">更新中</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="kpi-label">マッチ事業者数</p>
+            <p class="kpi-value" data-kpi="matchBusinesses">0</p>
+            <p class="kpi-delta">両社合計</p>
+          </div>
+          <div class="kpi-tile" data-feature="chat">
+            <p class="kpi-label">チャット利用マッチ</p>
+            <p class="kpi-value" data-kpi="chatMatches">0</p>
+            <p class="kpi-delta">最新スレッド数</p>
+          </div>
+        </div>
+        <div class="dashboard-panels">
+          <section class="chart-panel" data-feature="report">
+            <div class="chart-area">
+              <canvas id="matchTrend" aria-label="週次マッチ推移" role="img"></canvas>
+            </div>
+          </section>
+          <section class="dashboard-detail">
+            <div class="dashboard-topnav" role="tablist" aria-label="詳細ビューの切り替え">
+              <button type="button" class="dashboard-topnav__item active" data-staff-tab="matches" role="tab" aria-selected="true" data-feature="report">マッチ詳細</button>
+              <button type="button" class="dashboard-topnav__item" data-staff-tab="directory" role="tab" aria-selected="false">登録事業者</button>
+              <button type="button" class="dashboard-topnav__item" data-staff-tab="mailQueue" role="tab" aria-selected="false">未送信メール</button>
+            </div>
+            <div class="dashboard-tabpanels">
+              <div class="dashboard-tabpanel active" data-staff-panel="matches" role="tabpanel">
+                <div class="dashboard-table" data-feature="report">
+                  <div class="dashboard-table__head">
+                    <h2>マッチ詳細</h2>
+                    <button class="btn ghost" data-export-matches data-feature="report">CSVをエクスポート</button>
+                  </div>
+                  <div class="dashboard-table__body">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>成立日時</th>
+                          <th>申請事業者</th>
+                          <th>カード事業者</th>
+                          <th>案件</th>
+                          <th>最新メッセージ</th>
+                          <th>最終更新</th>
+                        </tr>
+                      </thead>
+                      <tbody data-staff-match-rows>
+                        <tr>
+                          <td colspan="6">マッチがありません。</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="dashboard-tabpanel" data-staff-panel="directory" role="tabpanel" hidden>
+                <section class="business-directory" data-business-directory>
+                  <header class="business-directory__header">
+                    <div>
+                      <h2>登録事業者一覧</h2>
+                      <p>現在モックに登録されている事業者です。業種や拠点を把握し、フォローすべき先を確認できます。</p>
+                    </div>
+                    <div class="business-directory__controls">
+                      <input type="search" placeholder="事業者名・業種・所在地で絞り込む" data-business-search aria-label="登録事業者を検索" />
+                      <span class="business-directory__count" data-business-count>0 社</span>
+                    </div>
+                  </header>
+                  <div class="business-directory__viewport">
+                    <ul class="business-directory__list" data-business-list>
+                      <li class="business-directory__empty">登録済みの事業者がここに表示されます。</li>
+                    </ul>
+                  </div>
+                </section>
+              </div>
+              <div class="dashboard-tabpanel" data-staff-panel="mailQueue" role="tabpanel" hidden>
+                <section class="mail-queue">
+                  <div class="mail-queue__summary">
+                    <div>
+                      <h2>未送信メール</h2>
+                      <p class="mail-queue__meta">日次送信上限（20件）を超えて止まった案内を翌日にまとめて再送します。</p>
+                    </div>
+                    <div class="mail-queue__badges">
+                      <span class="mail-pill" data-mail-count>0 件が送信待ち</span>
+                      <span class="mail-pill subtle">上限超過分のみ保持・翌朝送信</span>
+                    </div>
+                  </div>
+                  <div class="dashboard-table mail-queue__table">
+                    <div class="dashboard-table__head">
+                      <div>
+                        <h3 class="mail-queue__title">未送信メールリスト</h3>
+                        <p class="mail-queue__meta">チェックボックスで翌日送信にまとめて載せ替えできます。</p>
+                      </div>
+                      <div class="mail-queue__controls">
+                        <label class="mail-queue__select">
+                          <input type="checkbox" data-mail-select-all aria-label="未送信メールを全て選択" />
+                          <span>全て選択</span>
+                        </label>
+                        <button class="btn" data-mail-send-selected disabled>翌日一括送付</button>
+                      </div>
+                    </div>
+                    <div class="dashboard-table__body">
+                      <table class="mail-queue-table">
+                        <thead>
+                          <tr>
+                            <th scope="col"></th>
+                            <th scope="col">送付先</th>
+                            <th scope="col">関連案件/メール種別</th>
+                            <th scope="col">停止理由</th>
+                            <th scope="col">停止日時</th>
+                            <th scope="col">送信予定/状態</th>
+                          </tr>
+                        </thead>
+                        <tbody data-mail-rows>
+                          <tr>
+                            <td colspan="6" class="mail-queue__empty">未送信メールはありません。</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="dashboard-actions">
+        <label class="field compact">
+          <span class="field-label">期間</span>
+          <div class="segmented-control small" role="radiogroup" aria-label="期間">
+            <button type="button" class="segment active" role="radio" aria-checked="true" data-range="1">当日</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-range="7">7日</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-range="30">30日</button>
+          </div>
+        </label>
+        <button class="btn" data-export-snapshot data-feature="report">日次レポートをエクスポート</button>
+        <button class="btn ghost" data-close-flow>閉じる</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
